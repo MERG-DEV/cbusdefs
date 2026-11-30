@@ -205,10 +205,10 @@ CbusMergModuleTypes,MTYP_CANCMDB,83,CANCMD with built in booster (Simon West)
 CbusMergModuleTypes,MTYP_CANPIXEL,84,neopixel driver (Jon Denham)
 CbusMergModuleTypes,MTYP_CANCABPE,85,Cab2 with pot or encoder (Simon West hardware, Jon Denham new C firmware)
 CbusMergModuleTypes,MTYP_CANSMARTTD,86,Smart train detector (Michael Smith)
-CbusMergModuleTypes,MTYP_CANARGB,87	Addressable LEDs (Ian Hogg)
+CbusMergModuleTypes,MTYP_CANARGB,87,Addressable LEDs (Ian Hogg)
 CbusMergModuleTypes,MTYP_CANCDU_U,88,CANCDU (universal) 
-CbusMergModuleTypes,MTYP_CANGATEX,89,CANCDU Extended logic module using and/or gates (Duncan Greenwood)
-CbusMergModuleTypes,MTYP_CANGATEXL,90,CANCDU Extended logic module using and/or gates with more gates/memory (Duncan Greenwood)
+CbusMergModuleTypes,MTYP_CANGATEX,89,Extended logic module using and/or gates (Duncan Greenwood)
+CbusMergModuleTypes,MTYP_CANGATEXL,90,Extended logic module using and/or gates with more gates/memory (Duncan Greenwood)
 CbusMergModuleTypes,,,
 CbusMergModuleTypes,,,At the time of writing the list of defined MERG module types is maintained by Pete Brownlow software@upsys.co.uk
 CbusMergModuleTypes,,,Please liaise with Pete before adding new module types, 
@@ -269,9 +269,9 @@ CbusOpCodes,OPC_ESTOP,0x06,Track stopped
 CbusOpCodes,OPC_ARST,0x07,System reset
 CbusOpCodes,OPC_RTOF,0x08,Request track off
 CbusOpCodes,OPC_RTON,0x09,Request track on
-CbusOpCodes,OPC_RESTP,0x0a,Request emergency stop all
-CbusOpCodes,OPC_RSTAT,0x0c,Request node status
-CbusOpCodes,OPC_QNN,0x0d,Query nodes
+CbusOpCodes,OPC_RESTP,0x0A,Request emergency stop all
+CbusOpCodes,OPC_RSTAT,0x0C,Request node status
+CbusOpCodes,OPC_QNN,0x0D,Query nodes
 CbusOpCodes,,,
 CbusOpCodes,OPC_RQNP,0x10,Read node parameters
 CbusOpCodes,OPC_RQMN,0x11,Request name of module type
@@ -290,7 +290,7 @@ CbusOpCodes,,,
 CbusOpCodes,OPC_RLOC,0x40,Request session for loco
 CbusOpCodes,OPC_QCON,0x41,Query consist
 CbusOpCodes,OPC_SNN,0x42,Set node number
-CbusOpCodes,OPC_ALOC,0X43,Allocate loco (used to allocate to a shuttle in cancmd)
+CbusOpCodes,OPC_ALOC,0x43,Allocate loco (used to allocate to a shuttle in cancmd)
 CbusOpCodes,,,
 CbusOpCodes,OPC_STMOD,0x44,Set Throttle mode
 CbusOpCodes,OPC_PCON,0x45,Consist loco
@@ -386,8 +386,8 @@ CbusOpCodes,OPC_FCLK,0xCF,Fast clock
 CbusOpCodes,,,
 CbusOpCodes,OPC_ACON2,0xD0,On event with two data bytes
 CbusOpCodes,OPC_ACOF2,0xD1,Off event with two data bytes
-CbusOpCodes,OPC_EVLRN,0xd2,Teach event
-CbusOpCodes,OPC_EVANS,0xd3,Event variable read response in learn mode
+CbusOpCodes,OPC_EVLRN,0xD2,Teach event
+CbusOpCodes,OPC_EVANS,0xD3,Event variable read response in learn mode
 CbusOpCodes,OPC_ARON2,0xD4,Accessory on response
 CbusOpCodes,OPC_AROF2,0xD5,Accessory off response
 CbusOpCodes,OPC_ASON2,0xD8,Accessory short on with 2 data bytes
@@ -456,18 +456,18 @@ CbusSStats,SSTAT_CV_ERROR,5,
 CbusCmdErrs,,,
 CbusCmdErrs,,,Error codes for OPC_CMDERR
 CbusCmdErrs,,,
-CbusCmdErrs,CMDERR_INV_CMD,1,
-CbusCmdErrs,CMDERR_NOT_LRN,2,
-CbusCmdErrs,CMDERR_NOT_SETUP,3,
-CbusCmdErrs,CMDERR_TOO_MANY_EVENTS,4,
-CbusCmdErrs,CMDERR_NO_EV,5,
-CbusCmdErrs,CMDERR_INV_EV_IDX,6,
-CbusCmdErrs,CMDERR_INVALID_EVENT,7,
+CbusCmdErrs,CMDERR_INV_CMD,1,Invalid command
+CbusCmdErrs,CMDERR_NOT_LRN,2,Not in learn mode
+CbusCmdErrs,CMDERR_NOT_SETUP,3,Not in setup mode
+CbusCmdErrs,CMDERR_TOO_MANY_EVENTS,4,Too many events
+CbusCmdErrs,CMDERR_NO_EV,5,No EV
+CbusCmdErrs,CMDERR_INV_EV_IDX,6,Invalid EV index
+CbusCmdErrs,CMDERR_INVALID_EVENT,7,Invalid event
 CbusCmdErrs,CMDERR_INV_EN_IDX,8,now reserved
-CbusCmdErrs,CMDERR_INV_PARAM_IDX,9,
-CbusCmdErrs,CMDERR_INV_NV_IDX,10,
-CbusCmdErrs,CMDERR_INV_EV_VALUE,11,
-CbusCmdErrs,CMDERR_INV_NV_VALUE,12,
+CbusCmdErrs,CMDERR_INV_PARAM_IDX,9,Invalid param index
+CbusCmdErrs,CMDERR_INV_NV_IDX,10,Invalid NV index
+CbusCmdErrs,CMDERR_INV_EV_VALUE,11,Invalid EV value
+CbusCmdErrs,CMDERR_INV_NV_VALUE,12,Invalid NV value
 CbusCmdErrs,,,
 CbusCmdErrs,,,Additional error codes proposed and/or agreed but not yet in the current published specification
 CbusCmdErrs,,,
@@ -601,7 +601,7 @@ CbusCANID,,,Note that all new modules, or new firmware for existing modules, sho
 CbusCANID,,,automatic CANID conflict resolution, so that eventually we can remove the need for fixed CANIDs
 CbusCANID,,,
 
-CbusCANID,CANID_CANCMD,0x72,(114) Fixed CANIDs
+CbusCANID,CANID_CANCMD,0x72,(114) Fixed CANID for CANCMD or CANCSB
 CbusCANID,CANID_TRAINTASTIC,0x7A,(122) Default CANID used by Traintastic. Can be changed in settings. Note some interface modules may substitute their own CANID.
 CbusCANID,CANID_MMC,0x7B,(123) Default CANID used by MMC. Can be changed in settings. Note some interface modules may substitute their own CANID.
 CbusCANID,CANID_CANUSB,0x7C,(124) Fixed CANID for CANUSB, although in current firmware it may just use the CANID from the sending software
